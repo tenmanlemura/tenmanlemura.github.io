@@ -510,7 +510,7 @@
     },
     {
       "date": "2026-12-26",
-      "day_status": "open",
+      "day_status": "limited",
       "location_code": "dazaifu",
       "location_label": "太宰府店",
       "slots": [
@@ -565,67 +565,67 @@
         {
           "start": "14:00",
           "end": "14:30",
-          "status": "open",
+          "status": "blocked",
           "is_start_candidate": true
         },
         {
           "start": "14:30",
           "end": "15:00",
-          "status": "open",
+          "status": "blocked",
           "is_start_candidate": true
         },
         {
           "start": "15:00",
           "end": "15:30",
-          "status": "open",
+          "status": "blocked",
           "is_start_candidate": true
         },
         {
           "start": "15:30",
           "end": "16:00",
-          "status": "open",
+          "status": "blocked",
           "is_start_candidate": true
         },
         {
           "start": "16:00",
           "end": "16:30",
-          "status": "open",
+          "status": "blocked",
           "is_start_candidate": true
         },
         {
           "start": "16:30",
           "end": "17:00",
-          "status": "open",
+          "status": "blocked",
           "is_start_candidate": true
         },
         {
           "start": "17:00",
           "end": "17:30",
-          "status": "open",
+          "status": "blocked",
           "is_start_candidate": true
         },
         {
           "start": "17:30",
           "end": "18:00",
-          "status": "open",
+          "status": "blocked",
           "is_start_candidate": false
         },
         {
           "start": "18:00",
           "end": "18:30",
-          "status": "open",
+          "status": "blocked",
           "is_start_candidate": false
         },
         {
           "start": "18:30",
           "end": "19:00",
-          "status": "open",
+          "status": "blocked",
           "is_start_candidate": false
         },
         {
           "start": "19:00",
           "end": "19:30",
-          "status": "open",
+          "status": "blocked",
           "is_start_candidate": false
         }
       ]
@@ -639,6 +639,6 @@
       "slots": []
     }
   ],
-  "generated_at": "2026-12-01T10:22:15+09:00",
-  "source_version": "1947ec55ac6ce74fc71186a2346da82e7e681e7f"
+  "generated_at": "2026-12-02T10:32:36+09:00",
+  "source_version": "fd4ec63231894f1a99901a214f94f2c5b947ce18"
 }
