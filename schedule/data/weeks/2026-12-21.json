@@ -137,9 +137,10 @@
     },
     {
       "date": "2026-12-22",
-      "day_status": "closed",
+      "day_status": "event",
       "location_code": null,
-      "location_label": null,
+      "event_name": "コガキユ",
+      "event_venue": "",
       "slots": []
     },
     {
@@ -639,6 +640,6 @@
       "slots": []
     }
   ],
-  "generated_at": "2026-12-06T05:00:27+09:00",
-  "source_version": "be21d1da28b7a83976be46aab289228c107e6447"
+  "generated_at": "2026-12-06T15:23:00+09:00",
+  "source_version": "dba2aaad15ebf3458d8bd4cfe28e3c08a231dc1d"
 }
