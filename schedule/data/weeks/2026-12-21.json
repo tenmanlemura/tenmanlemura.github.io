@@ -240,8 +240,8 @@
     {
       "date": "2026-12-24",
       "day_status": "open",
-      "location_code": "tanushimaru",
-      "location_label": "田主丸店",
+      "location_code": null,
+      "location_label": null,
       "slots": [
         {
           "start": "10:00",
@@ -348,8 +348,8 @@
     {
       "date": "2026-12-25",
       "day_status": "open",
-      "location_code": "dazaifu",
-      "location_label": "太宰府店",
+      "location_code": null,
+      "location_label": null,
       "slots": [
         {
           "start": "10:00",
@@ -570,6 +570,6 @@
       "slots": []
     }
   ],
-  "generated_at": "2026-12-08T10:29:58+09:00",
-  "source_version": "f2f8038adbd77a7c27280490447aa0764bbc5d9c"
+  "generated_at": "2026-12-09T02:49:36+09:00",
+  "source_version": "b5e60cb240f388ee9a5b1eabf738456649c5cc79"
 }
