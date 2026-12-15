@@ -27,7 +27,7 @@
         {
           "start": "10:30",
           "end": "11:00",
-          "status": "open"
+          "status": "blocked"
         },
         {
           "start": "11:00",
@@ -52,7 +52,7 @@
         {
           "start": "13:00",
           "end": "13:30",
-          "status": "blocked"
+          "status": "open"
         },
         {
           "start": "13:30",
@@ -123,39 +123,39 @@
     },
     {
       "date": "2026-12-29",
-      "day_status": "limited",
+      "day_status": "open",
       "location_code": null,
       "location_label": null,
       "slots": [
         {
           "start": "10:00",
           "end": "10:30",
-          "status": "blocked"
+          "status": "open"
         },
         {
           "start": "10:30",
           "end": "11:00",
-          "status": "blocked"
+          "status": "open"
         },
         {
           "start": "11:00",
           "end": "11:30",
-          "status": "blocked"
+          "status": "open"
         },
         {
           "start": "11:30",
           "end": "12:00",
-          "status": "blocked"
+          "status": "open"
         },
         {
           "start": "12:00",
           "end": "12:30",
-          "status": "blocked"
+          "status": "open"
         },
         {
           "start": "12:30",
           "end": "13:00",
-          "status": "blocked"
+          "status": "open"
         },
         {
           "start": "13:00",
@@ -367,6 +367,6 @@
       "slots": []
     }
   ],
-  "generated_at": "2026-12-14T16:27:04+09:00",
-  "source_version": "15f393d0ede6ec94eb4fa119492caf92bc14db9e"
+  "generated_at": "2026-12-15T18:41:02+09:00",
+  "source_version": "2ad6972fbacaf98620f0c68b3fadeefda756cb16"
 }
