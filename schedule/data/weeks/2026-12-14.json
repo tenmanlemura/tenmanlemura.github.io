@@ -39,111 +39,11 @@
     },
     {
       "date": "2026-12-17",
-      "day_status": "limited",
-      "location_code": "tanushimaru",
-      "location_label": "田主丸店",
-      "slots": [
-        {
-          "start": "10:00",
-          "end": "10:30",
-          "status": "open"
-        },
-        {
-          "start": "10:30",
-          "end": "11:00",
-          "status": "blocked"
-        },
-        {
-          "start": "11:00",
-          "end": "11:30",
-          "status": "blocked"
-        },
-        {
-          "start": "11:30",
-          "end": "12:00",
-          "status": "blocked"
-        },
-        {
-          "start": "12:00",
-          "end": "12:30",
-          "status": "blocked"
-        },
-        {
-          "start": "12:30",
-          "end": "13:00",
-          "status": "blocked"
-        },
-        {
-          "start": "13:00",
-          "end": "13:30",
-          "status": "blocked"
-        },
-        {
-          "start": "13:30",
-          "end": "14:00",
-          "status": "blocked"
-        },
-        {
-          "start": "14:00",
-          "end": "14:30",
-          "status": "open"
-        },
-        {
-          "start": "14:30",
-          "end": "15:00",
-          "status": "open"
-        },
-        {
-          "start": "15:00",
-          "end": "15:30",
-          "status": "open"
-        },
-        {
-          "start": "15:30",
-          "end": "16:00",
-          "status": "open"
-        },
-        {
-          "start": "16:00",
-          "end": "16:30",
-          "status": "open"
-        },
-        {
-          "start": "16:30",
-          "end": "17:00",
-          "status": "open"
-        },
-        {
-          "start": "17:00",
-          "end": "17:30",
-          "status": "open"
-        },
-        {
-          "start": "17:30",
-          "end": "18:00",
-          "status": "open"
-        },
-        {
-          "start": "18:00",
-          "end": "18:30",
-          "status": "open"
-        },
-        {
-          "start": "18:30",
-          "end": "19:00",
-          "status": "open"
-        },
-        {
-          "start": "19:00",
-          "end": "19:30",
-          "status": "open"
-        },
-        {
-          "start": "19:30",
-          "end": "20:00",
-          "status": "open"
-        }
-      ]
+      "day_status": "closed",
+      "location_code": null,
+      "location_label": null,
+      "slots": [],
+      "unavailable_reason": "too_soon"
     },
     {
       "date": "2026-12-18",
@@ -270,6 +170,6 @@
       "slots": []
     }
   ],
-  "generated_at": "2026-12-16T14:40:19+09:00",
-  "source_version": "303005b3843c2f65f2175e7dde7ea6736f652ac0"
+  "generated_at": "2026-12-17T01:49:17+09:00",
+  "source_version": "2f11247708536b2b1405973126ca219ca6843aee"
 }
