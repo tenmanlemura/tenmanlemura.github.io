@@ -31,111 +31,11 @@
     },
     {
       "date": "2026-12-16",
-      "day_status": "limited",
-      "location_code": "dazaifu",
-      "location_label": "太宰府店",
-      "slots": [
-        {
-          "start": "10:00",
-          "end": "10:30",
-          "status": "blocked"
-        },
-        {
-          "start": "10:30",
-          "end": "11:00",
-          "status": "blocked"
-        },
-        {
-          "start": "11:00",
-          "end": "11:30",
-          "status": "blocked"
-        },
-        {
-          "start": "11:30",
-          "end": "12:00",
-          "status": "blocked"
-        },
-        {
-          "start": "12:00",
-          "end": "12:30",
-          "status": "blocked"
-        },
-        {
-          "start": "12:30",
-          "end": "13:00",
-          "status": "blocked"
-        },
-        {
-          "start": "13:00",
-          "end": "13:30",
-          "status": "blocked"
-        },
-        {
-          "start": "13:30",
-          "end": "14:00",
-          "status": "blocked"
-        },
-        {
-          "start": "14:00",
-          "end": "14:30",
-          "status": "blocked"
-        },
-        {
-          "start": "14:30",
-          "end": "15:00",
-          "status": "blocked"
-        },
-        {
-          "start": "15:00",
-          "end": "15:30",
-          "status": "blocked"
-        },
-        {
-          "start": "15:30",
-          "end": "16:00",
-          "status": "blocked"
-        },
-        {
-          "start": "16:00",
-          "end": "16:30",
-          "status": "blocked"
-        },
-        {
-          "start": "16:30",
-          "end": "17:00",
-          "status": "blocked"
-        },
-        {
-          "start": "17:00",
-          "end": "17:30",
-          "status": "blocked"
-        },
-        {
-          "start": "17:30",
-          "end": "18:00",
-          "status": "blocked"
-        },
-        {
-          "start": "18:00",
-          "end": "18:30",
-          "status": "blocked"
-        },
-        {
-          "start": "18:30",
-          "end": "19:00",
-          "status": "blocked"
-        },
-        {
-          "start": "19:00",
-          "end": "19:30",
-          "status": "blocked"
-        },
-        {
-          "start": "19:30",
-          "end": "20:00",
-          "status": "open"
-        }
-      ]
+      "day_status": "closed",
+      "location_code": null,
+      "location_label": null,
+      "slots": [],
+      "unavailable_reason": "too_soon"
     },
     {
       "date": "2026-12-17",
@@ -284,22 +184,22 @@
         {
           "start": "13:00",
           "end": "13:30",
-          "status": "open"
+          "status": "blocked"
         },
         {
           "start": "13:30",
           "end": "14:00",
-          "status": "open"
+          "status": "blocked"
         },
         {
           "start": "14:00",
           "end": "14:30",
-          "status": "open"
+          "status": "blocked"
         },
         {
           "start": "14:30",
           "end": "15:00",
-          "status": "open"
+          "status": "blocked"
         },
         {
           "start": "15:00",
@@ -370,6 +270,6 @@
       "slots": []
     }
   ],
-  "generated_at": "2026-12-15T18:41:02+09:00",
-  "source_version": "2ad6972fbacaf98620f0c68b3fadeefda756cb16"
+  "generated_at": "2026-12-16T14:40:19+09:00",
+  "source_version": "303005b3843c2f65f2175e7dde7ea6736f652ac0"
 }
