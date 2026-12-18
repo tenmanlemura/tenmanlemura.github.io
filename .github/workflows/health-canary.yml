@@ -1,13 +1,12 @@
+# 天満予約：GitHub Actionsの補助監視。3回続けて異常の時だけDiscordへ通知（主監視はMac mini）。
 name: Health canary
 
-on:
+'on':
   schedule:
-    # 30 分ごとの外形監視。GitHub Actions は UTC cron だが、表示時刻は step 内で JST を出す。
-    - cron: '*/30 * * * *'
+    - cron: '7,37 * * * *'
   workflow_dispatch:
 
-permissions:
-  contents: read
+permissions: {}
 
 concurrency:
   group: health-canary
@@ -16,128 +15,54 @@ concurrency:
 jobs:
   health:
     runs-on: ubuntu-latest
-    timeout-minutes: 2
+    timeout-minutes: 3
     steps:
-      - name: Setup Node
-        uses: actions/setup-node@v4
-        with:
-          node-version: '20'
-
-      - name: Check public health endpoint
+      - name: Check health endpoint up to three times
+        shell: bash
         env:
           HEALTH_URL: https://tenmanlemura.com/api/public/health
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
         run: |
-          node --input-type=module <<'NODE'
-          const healthUrl = process.env.HEALTH_URL;
-          const discordWebhookUrl = String(process.env.DISCORD_WEBHOOK_URL || "").trim();
-          const startedAt = Date.now();
-          const checkedAtJst = formatJst(new Date(startedAt));
-          const timeoutMs = 10_000;
-          const slowMs = 5_000;
-          let response;
-          let bodyText = "";
-          let payload = null;
-          let elapsedMs = 0;
-          let failure = null;
-
-          try {
-            response = await fetch(healthUrl, {
-              headers: { accept: "application/json" },
-              signal: AbortSignal.timeout(timeoutMs),
-            });
-            elapsedMs = Date.now() - startedAt;
-            bodyText = await response.text();
-            if (bodyText) {
-              try {
-                payload = JSON.parse(bodyText);
-              } catch (err) {
-                failure = `invalid_json: ${err?.message || err}`;
-              }
-            }
-          } catch (err) {
-            elapsedMs = Date.now() - startedAt;
-            failure = `connection_failed: ${err?.message || err}`;
-          }
-
-          if (!failure && !response) {
-            failure = "connection_failed: no response";
-          }
-
-          if (!failure && response.status !== 200) {
-            failure =
-              response.status === 404
-                ? "http_404: /api/public/health is not found. The endpoint may not be deployed yet."
-                : `http_${response.status}: ${response.statusText || "non-200 response"}`;
-          }
-
-          if (!failure && (!payload || typeof payload !== "object" || Array.isArray(payload))) {
-            failure = "invalid_json: health response root is not an object";
-          }
-
-          if (!failure && payload.status !== "ok") {
-            const flags = Array.isArray(payload.flags) ? payload.flags.join(",") : "";
-            failure = `status_${payload.status || "missing"}${flags ? ` flags=${flags}` : ""}`;
-          }
-
-          if (!failure && elapsedMs > slowMs) {
-            failure = `slow_response: ${elapsedMs}ms > ${slowMs}ms`;
-          }
-
-          if (!failure) {
-            console.log(`Health OK: ${response.status} ${elapsedMs}ms at ${checkedAtJst}`);
-            process.exit(0);
-          }
-
-          const message = [
-            "tenman public health canary failed",
-            `checked_at_jst: ${checkedAtJst}`,
-            `url: ${healthUrl}`,
-            `reason: ${failure}`,
-            response ? `http_status: ${response.status}` : "http_status: none",
-            `elapsed_ms: ${elapsedMs}`,
-          ].join("\n");
-
-          console.error(message);
-          await notifyDiscord(discordWebhookUrl, message);
-          process.exit(1);
-
-          async function notifyDiscord(webhookUrl, messageText) {
-            if (!webhookUrl) {
-              console.log("Discord webhook is not configured; skipping Discord notification.");
-              return;
-            }
-
-            try {
-              const notifyResponse = await fetch(webhookUrl, {
-                method: "POST",
-                headers: { "content-type": "application/json" },
-                body: JSON.stringify({ content: `\`\`\`\n${messageText.slice(0, 1800)}\n\`\`\`` }),
-                signal: AbortSignal.timeout(5_000),
-              });
-              if (!notifyResponse.ok) {
-                console.log(`Discord notification failed with HTTP ${notifyResponse.status}; continuing to fail workflow.`);
-                return;
-              }
-              console.log("Discord notification sent.");
-            } catch (err) {
-              console.log(`Discord notification failed: ${err?.message || err}; continuing to fail workflow.`);
-            }
-          }
-
-          function formatJst(date) {
-            const parts = new Intl.DateTimeFormat("en-CA", {
-              timeZone: "Asia/Tokyo",
-              hour12: false,
-              hourCycle: "h23",
-              year: "numeric",
-              month: "2-digit",
-              day: "2-digit",
-              hour: "2-digit",
-              minute: "2-digit",
-              second: "2-digit",
-            }).formatToParts(date);
-            const values = Object.fromEntries(parts.filter((part) => part.type !== "literal").map((part) => [part.type, part.value]));
-            return `${values.year}-${values.month}-${values.day}T${values.hour}:${values.minute}:${values.second}+09:00`;
-          }
-          NODE
+          set -euo pipefail
+          umask 077
+          command -v curl >/dev/null
+          command -v jq >/dev/null
+          body="$(mktemp)"
+          trap 'rm -f "$body"' EXIT
+          for attempt in 1 2 3; do
+            started="$(date +%s%3N)"
+            if metrics="$(curl --disable --silent --proto '=https' \
+                --connect-timeout 5 --max-time 10 --max-filesize 262144 \
+                -H 'Accept: application/json' -H 'Cache-Control: no-cache' \
+                --output "$body" --write-out '%{http_code} %{time_total}' "$HEALTH_URL")"; then
+              read -r http seconds <<< "$metrics"
+              if [[ "$http" != 200 ]]; then
+                reason="HTTP $http"
+              elif ! jq -es 'length == 1 and (.[0] | type == "object" and .status == "ok")' "$body" >/dev/null 2>&1; then
+                reason='Invalid JSON or status not ok'
+              elif awk -v s="$seconds" 'BEGIN {exit !(s > 5)}'; then
+                reason="Slow response: $seconds s"
+              else
+                printf '%s OK on attempt %s (%ss)\n' "$(TZ=Asia/Tokyo date '+%F %T JST')" "$attempt" "$seconds"
+                exit 0
+              fi
+            else
+              rc=$?
+              reason="Transport, timeout or size limit (curl $rc)"
+            fi
+            printf '%s attempt %s: %s\n' "$(TZ=Asia/Tokyo date '+%F %T JST')" "$attempt" "$reason"
+            if (( attempt < 3 )); then
+              now="$(date +%s%3N)"
+              delay="$(awk -v start="$started" -v now="$now" 'BEGIN {d=(15000-(now-start))/1000; if (d>15) d=15; if (d>0) printf "%.3f",d}')"
+              if [[ -n "$delay" ]]; then sleep "$delay"; fi
+            fi
+          done
+          echo '::error::Health checks failed three times.'
+          if [[ -n "${DISCORD_WEBHOOK_URL:-}" ]]; then
+            msg="$(printf '天満の予約システムの監視（GitHub）：3回続けて異常でした\n確認時刻：%s\n監視先：%s\n理由：%s' "$(TZ=Asia/Tokyo date '+%F %T JST')" "$HEALTH_URL" "$reason")"
+            payload="$(jq -n --arg c "$msg" '{content: $c}')"
+            printf 'url = "%s"\n' "$DISCORD_WEBHOOK_URL" | curl --disable --silent --proto '=https' \
+              --max-time 8 -H 'Content-Type: application/json' --data-binary "$payload" --config - \
+              >/dev/null || echo 'Discord notification failed; continuing to fail the workflow.'
+          fi
+          exit 1
