@@ -16,8 +16,8 @@
     {
       "date": "2027-02-08",
       "day_status": "open",
-      "location_code": "dazaifu",
-      "location_label": "太宰府店",
+      "location_code": null,
+      "location_label": null,
       "slots": [
         {
           "start": "10:00",
@@ -339,18 +339,219 @@
     },
     {
       "date": "2027-02-11",
-      "day_status": "closed",
-      "location_code": null,
-      "location_label": null,
-      "slots": []
+      "day_status": "open",
+      "location_code": "tanushimaru",
+      "location_label": "田主丸店",
+      "slots": [
+        {
+          "start": "10:00",
+          "end": "10:30",
+          "status": "open"
+        },
+        {
+          "start": "10:30",
+          "end": "11:00",
+          "status": "open"
+        },
+        {
+          "start": "11:00",
+          "end": "11:30",
+          "status": "open"
+        },
+        {
+          "start": "11:30",
+          "end": "12:00",
+          "status": "open"
+        },
+        {
+          "start": "12:00",
+          "end": "12:30",
+          "status": "open"
+        },
+        {
+          "start": "12:30",
+          "end": "13:00",
+          "status": "open"
+        },
+        {
+          "start": "13:00",
+          "end": "13:30",
+          "status": "open"
+        },
+        {
+          "start": "13:30",
+          "end": "14:00",
+          "status": "open"
+        },
+        {
+          "start": "14:00",
+          "end": "14:30",
+          "status": "open"
+        },
+        {
+          "start": "14:30",
+          "end": "15:00",
+          "status": "open"
+        },
+        {
+          "start": "15:00",
+          "end": "15:30",
+          "status": "open"
+        },
+        {
+          "start": "15:30",
+          "end": "16:00",
+          "status": "open"
+        },
+        {
+          "start": "16:00",
+          "end": "16:30",
+          "status": "open"
+        },
+        {
+          "start": "16:30",
+          "end": "17:00",
+          "status": "open"
+        },
+        {
+          "start": "17:00",
+          "end": "17:30",
+          "status": "open"
+        },
+        {
+          "start": "17:30",
+          "end": "18:00",
+          "status": "open"
+        },
+        {
+          "start": "18:00",
+          "end": "18:30",
+          "status": "open"
+        },
+        {
+          "start": "18:30",
+          "end": "19:00",
+          "status": "open"
+        },
+        {
+          "start": "19:00",
+          "end": "19:30",
+          "status": "open"
+        },
+        {
+          "start": "19:30",
+          "end": "20:00",
+          "status": "open"
+        }
+      ]
     },
     {
       "date": "2027-02-12",
-      "day_status": "event",
+      "day_status": "open",
       "location_code": null,
-      "event_name": "JA",
-      "event_venue": "",
-      "slots": []
+      "location_label": null,
+      "slots": [
+        {
+          "start": "10:00",
+          "end": "10:30",
+          "status": "open"
+        },
+        {
+          "start": "10:30",
+          "end": "11:00",
+          "status": "open"
+        },
+        {
+          "start": "11:00",
+          "end": "11:30",
+          "status": "open"
+        },
+        {
+          "start": "11:30",
+          "end": "12:00",
+          "status": "open"
+        },
+        {
+          "start": "12:00",
+          "end": "12:30",
+          "status": "open"
+        },
+        {
+          "start": "12:30",
+          "end": "13:00",
+          "status": "open"
+        },
+        {
+          "start": "13:00",
+          "end": "13:30",
+          "status": "open"
+        },
+        {
+          "start": "13:30",
+          "end": "14:00",
+          "status": "open"
+        },
+        {
+          "start": "14:00",
+          "end": "14:30",
+          "status": "open"
+        },
+        {
+          "start": "14:30",
+          "end": "15:00",
+          "status": "open"
+        },
+        {
+          "start": "15:00",
+          "end": "15:30",
+          "status": "open"
+        },
+        {
+          "start": "15:30",
+          "end": "16:00",
+          "status": "open"
+        },
+        {
+          "start": "16:00",
+          "end": "16:30",
+          "status": "open"
+        },
+        {
+          "start": "16:30",
+          "end": "17:00",
+          "status": "open"
+        },
+        {
+          "start": "17:00",
+          "end": "17:30",
+          "status": "open"
+        },
+        {
+          "start": "17:30",
+          "end": "18:00",
+          "status": "open"
+        },
+        {
+          "start": "18:00",
+          "end": "18:30",
+          "status": "open"
+        },
+        {
+          "start": "18:30",
+          "end": "19:00",
+          "status": "open"
+        },
+        {
+          "start": "19:00",
+          "end": "19:30",
+          "status": "open"
+        },
+        {
+          "start": "19:30",
+          "end": "20:00",
+          "status": "open"
+        }
+      ]
     },
     {
       "date": "2027-02-13",
@@ -369,6 +570,6 @@
       "slots": []
     }
   ],
-  "generated_at": "2026-12-21T06:13:29+09:00",
-  "source_version": "06bc2a6dea52ba220e823ff0e4ba3619ea251b41"
+  "generated_at": "2026-12-21T13:34:15+09:00",
+  "source_version": "0ad7b82d616c255039d816902fcb7f9b71db0661"
 }
