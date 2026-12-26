@@ -63,113 +63,13 @@
     },
     {
       "date": "2026-12-27",
-      "day_status": "open",
-      "location_code": "dazaifu",
-      "location_label": "太宰府店",
-      "slots": [
-        {
-          "start": "10:00",
-          "end": "10:30",
-          "status": "open"
-        },
-        {
-          "start": "10:30",
-          "end": "11:00",
-          "status": "open"
-        },
-        {
-          "start": "11:00",
-          "end": "11:30",
-          "status": "open"
-        },
-        {
-          "start": "11:30",
-          "end": "12:00",
-          "status": "open"
-        },
-        {
-          "start": "12:00",
-          "end": "12:30",
-          "status": "open"
-        },
-        {
-          "start": "12:30",
-          "end": "13:00",
-          "status": "open"
-        },
-        {
-          "start": "13:00",
-          "end": "13:30",
-          "status": "open"
-        },
-        {
-          "start": "13:30",
-          "end": "14:00",
-          "status": "open"
-        },
-        {
-          "start": "14:00",
-          "end": "14:30",
-          "status": "open"
-        },
-        {
-          "start": "14:30",
-          "end": "15:00",
-          "status": "open"
-        },
-        {
-          "start": "15:00",
-          "end": "15:30",
-          "status": "open"
-        },
-        {
-          "start": "15:30",
-          "end": "16:00",
-          "status": "open"
-        },
-        {
-          "start": "16:00",
-          "end": "16:30",
-          "status": "open"
-        },
-        {
-          "start": "16:30",
-          "end": "17:00",
-          "status": "open"
-        },
-        {
-          "start": "17:00",
-          "end": "17:30",
-          "status": "open"
-        },
-        {
-          "start": "17:30",
-          "end": "18:00",
-          "status": "open"
-        },
-        {
-          "start": "18:00",
-          "end": "18:30",
-          "status": "open"
-        },
-        {
-          "start": "18:30",
-          "end": "19:00",
-          "status": "open"
-        },
-        {
-          "start": "19:00",
-          "end": "19:30",
-          "status": "open"
-        },
-        {
-          "start": "19:30",
-          "end": "20:00",
-          "status": "open"
-        }
-      ]
+      "day_status": "closed",
+      "location_code": null,
+      "location_label": null,
+      "slots": [],
+      "unavailable_reason": "too_soon"
     }
   ],
-  "generated_at": "2026-12-26T13:59:05+09:00",
-  "source_version": "00a5b70124fc442c9d5b2a82ee809efecadc364f"
+  "generated_at": "2026-12-26T21:36:37+09:00",
+  "source_version": "9946f03824f32609fce6a956d9ffd6ad98b2c4df"
 }
