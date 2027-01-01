@@ -16,8 +16,8 @@
     {
       "date": "2027-01-04",
       "day_status": "open",
-      "location_code": "tanushimaru",
-      "location_label": "田主丸店",
+      "location_code": null,
+      "location_label": null,
       "slots": [
         {
           "start": "10:00",
@@ -670,6 +670,6 @@
       "slots": []
     }
   ],
-  "generated_at": "2027-01-01T08:14:47+09:00",
-  "source_version": "75fdd35a4752c03d392859f5e0c7e40090f6325c"
+  "generated_at": "2027-01-01T14:49:17+09:00",
+  "source_version": "8775af58fcb2eab5f6ef12b682cc2e36e44747e5"
 }
