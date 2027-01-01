@@ -58,7 +58,8 @@
       "day_status": "closed",
       "location_code": null,
       "location_label": null,
-      "slots": []
+      "slots": [],
+      "unavailable_reason": "too_soon"
     },
     {
       "date": "2027-01-03",
@@ -68,6 +69,6 @@
       "slots": []
     }
   ],
-  "generated_at": "2027-01-01T14:49:17+09:00",
-  "source_version": "8775af58fcb2eab5f6ef12b682cc2e36e44747e5"
+  "generated_at": "2027-01-01T23:40:00+09:00",
+  "source_version": "f92d3706e456122699b582cc7818a413df5ad80e"
 }

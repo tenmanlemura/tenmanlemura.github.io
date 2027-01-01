@@ -123,39 +123,39 @@
     },
     {
       "date": "2027-02-02",
-      "day_status": "limited",
+      "day_status": "open",
       "location_code": "tanushimaru",
       "location_label": "田主丸店",
       "slots": [
         {
           "start": "10:00",
           "end": "10:30",
-          "status": "blocked"
+          "status": "open"
         },
         {
           "start": "10:30",
           "end": "11:00",
-          "status": "blocked"
+          "status": "open"
         },
         {
           "start": "11:00",
           "end": "11:30",
-          "status": "blocked"
+          "status": "open"
         },
         {
           "start": "11:30",
           "end": "12:00",
-          "status": "blocked"
+          "status": "open"
         },
         {
           "start": "12:00",
           "end": "12:30",
-          "status": "blocked"
+          "status": "open"
         },
         {
           "start": "12:30",
           "end": "13:00",
-          "status": "blocked"
+          "status": "open"
         },
         {
           "start": "13:00",
@@ -283,12 +283,12 @@
         {
           "start": "14:30",
           "end": "15:00",
-          "status": "blocked"
+          "status": "open"
         },
         {
           "start": "15:00",
           "end": "15:30",
-          "status": "blocked"
+          "status": "open"
         },
         {
           "start": "15:30",
@@ -339,7 +339,7 @@
     },
     {
       "date": "2027-02-04",
-      "day_status": "limited",
+      "day_status": "open",
       "location_code": "tanushimaru",
       "location_label": "田主丸店",
       "slots": [
@@ -391,57 +391,57 @@
         {
           "start": "14:30",
           "end": "15:00",
-          "status": "blocked"
+          "status": "open"
         },
         {
           "start": "15:00",
           "end": "15:30",
-          "status": "blocked"
+          "status": "open"
         },
         {
           "start": "15:30",
           "end": "16:00",
-          "status": "blocked"
+          "status": "open"
         },
         {
           "start": "16:00",
           "end": "16:30",
-          "status": "blocked"
+          "status": "open"
         },
         {
           "start": "16:30",
           "end": "17:00",
-          "status": "blocked"
+          "status": "open"
         },
         {
           "start": "17:00",
           "end": "17:30",
-          "status": "blocked"
+          "status": "open"
         },
         {
           "start": "17:30",
           "end": "18:00",
-          "status": "blocked"
+          "status": "open"
         },
         {
           "start": "18:00",
           "end": "18:30",
-          "status": "blocked"
+          "status": "open"
         },
         {
           "start": "18:30",
           "end": "19:00",
-          "status": "blocked"
+          "status": "open"
         },
         {
           "start": "19:00",
           "end": "19:30",
-          "status": "blocked"
+          "status": "open"
         },
         {
           "start": "19:30",
           "end": "20:00",
-          "status": "blocked"
+          "status": "open"
         }
       ]
     },
@@ -557,7 +557,7 @@
       "date": "2027-02-06",
       "day_status": "event",
       "location_code": null,
-      "event_name": "ゲネプロ",
+      "event_name": "ディグ",
       "event_venue": "",
       "slots": []
     },
@@ -570,6 +570,6 @@
       "slots": []
     }
   ],
-  "generated_at": "2027-01-01T14:49:17+09:00",
-  "source_version": "8775af58fcb2eab5f6ef12b682cc2e36e44747e5"
+  "generated_at": "2027-01-01T23:40:00+09:00",
+  "source_version": "f92d3706e456122699b582cc7818a413df5ad80e"
 }
